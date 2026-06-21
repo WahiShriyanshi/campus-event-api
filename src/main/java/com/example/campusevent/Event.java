@@ -1,14 +1,25 @@
 package com.example.campusevent;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "events")
 public class Event {
-	private int id;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+
+	private Integer id;
 	private String name;
 	private String venue;
 	private String date;
-	private int totalSeats;
-	private int availableSeats;
+	private Integer totalSeats;
+	private Integer availableSeats;
 
-	public Event(int id, String name, String venue, String date, int totalSeats, int availableSeats) {
+	public Event() {
+
+	}
+
+	public Event(Integer id, String name, String venue, String date, Integer totalSeats, Integer availableSeats) {
 		this.id = id;
 		this.name = name;
 		this.venue = venue;
@@ -17,7 +28,7 @@ public class Event {
 		this.availableSeats = availableSeats;
 	}
 
-	public int getId() {
+	public Integer getId() {
 		return id;
 	}
 
@@ -33,11 +44,35 @@ public class Event {
 		return date;
 	}
 
-	public int getTotalSeats() {
+	public Integer getTotalSeats() {
 		return totalSeats;
 	}
 
-	public int getAvailableSeats() {
+	public Integer getAvailableSeats() {
 		return availableSeats;
+	}
+
+	public void setId(Integer id) {
+		this.id = id;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public void setVenue(String venue) {
+		this.venue = venue;
+	}
+
+	public void setDate(String date) {
+		this.date = date;
+	}
+
+	public void setTotalSeats(Integer totalSeats) {
+		this.totalSeats = totalSeats;
+	}
+
+	public void setAvailableSeats(Integer availableSeats) {
+		this.availableSeats = availableSeats;
 	}
 }
