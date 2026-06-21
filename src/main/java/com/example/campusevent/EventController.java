@@ -1,6 +1,7 @@
 package com.example.campusevent;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -17,8 +18,10 @@ public class EventController {
 	}
 
 	@GetMapping("/{id}")
-	public Event getEventById(@PathVariable int id) {
-		return eventRepository.findById(id).orElse(null);
+	public ResponseEntity<Event> getEventById(@PathVariable Integer id) {
+		return eventRepository.findById(id)
+				.map(event -> ResponseEntity.ok(event))
+				.orElse(ResponseEntity.notFound().build());
 	}
 
 	@PostMapping
@@ -27,14 +30,20 @@ public class EventController {
 	}
 
 	@PutMapping("/{id}")
-	public Event updateEvent(@PathVariable int id, @RequestBody Event updatedEvent) {
-		updatedEvent.setId(id);
-		return eventRepository.save(updatedEvent);
+	public ResponseEntity<Event> updateEvent(@PathVariable Integer id, @RequestBody Event updatedEvent) {
+		if (eventRepository.existsById(id)) {
+			updatedEvent.setId(id);
+			return ResponseEntity.ok(eventRepository.save(updatedEvent));
+		}
+		return ResponseEntity.notFound().build();
 	}
 
 	@DeleteMapping("/{id}")
-	public String deleteEvent(@PathVariable int id) {
-		eventRepository.deleteById(id);
-		return "Event deleted successfully!";
+	public ResponseEntity<String> deleteEvent(@PathVariable Integer id) {
+		if (eventRepository.existsById(id)) {
+			eventRepository.deleteById(id);
+			return ResponseEntity.ok("Event deleted successfully!");
+		}
+		return ResponseEntity.notFound().build();
 	}
 }
